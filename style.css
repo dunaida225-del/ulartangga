@@ -1,0 +1,207 @@
+/* Ular Tangga 3D — tema gelap hijau, tanpa garis emas di tepi panel */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0b2417;
+  color: #eaf5ee;
+  overflow: hidden; /* tidak ada scroll halaman saat main */
+  overscroll-behavior: none;
+}
+.hidden { display: none !important; }
+
+#app {
+  display: flex; flex-direction: column;
+  height: 100dvh; max-width: 1100px; margin: 0 auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------- Topbar ---------- */
+#topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; flex: 0 0 auto;
+}
+.brand { font-size: 1.15rem; font-weight: 800; letter-spacing: .3px; }
+.brand-3d { color: #ffc63a; }
+.room-info { background: rgba(255,255,255,.08); padding: 6px 10px; border-radius: 8px; font-size: .9rem; }
+.room-info b { letter-spacing: 2px; color: #ffc63a; }
+.top-actions { margin-left: auto; display: flex; gap: 8px; }
+.icon-btn {
+  background: rgba(255,255,255,.1); color: #fff; border: none; border-radius: 10px;
+  min-width: 44px; min-height: 44px; font-size: 1.05rem; cursor: pointer; padding: 0 10px;
+}
+.icon-btn:active { transform: scale(.96); }
+
+/* ---------- Panggung 3D ---------- */
+#stageWrap { position: relative; flex: 1 1 auto; min-height: 0; }
+#stage { position: absolute; inset: 0; touch-action: none; }
+#stage canvas { display: block; }
+
+/* Angka dadu besar di tengah — TANPA bingkai/latar/kotak */
+#bigDice {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: clamp(6rem, 32vw, 13rem); font-weight: 900; color: #fff;
+  text-shadow: 0 6px 30px rgba(0,0,0,.65), 0 0 60px rgba(255,198,58,.45);
+  pointer-events: none; z-index: 30; line-height: 1;
+  animation: dicePop .35s ease-out;
+}
+@keyframes dicePop {
+  0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- Banner menang ---------- */
+#winBanner {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 20, 10, .55); padding: 16px;
+}
+.win-card {
+  background: #123524; border-radius: 20px; padding: 28px 34px; text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5); max-width: 92vw;
+}
+.win-emoji { font-size: 3.2rem; }
+#winText { font-size: 1.6rem; font-weight: 800; margin-top: 6px; }
+#winSub { opacity: .85; margin-top: 4px; }
+
+/* ---------- Menu ---------- */
+#menu {
+  position: absolute; inset: 0; z-index: 50; overflow-y: auto;
+  display: flex; justify-content: center; align-items: flex-start;
+  background: rgba(5, 22, 12, .72); padding: 14px;
+}
+.menu-card {
+  background: #10301e; border-radius: 20px; padding: 22px;
+  width: 100%; max-width: 480px; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  margin: auto 0;
+}
+.menu-card h1 { font-size: 1.5rem; text-align: center; }
+.menu-sub { text-align: center; opacity: .85; margin: 8px 0 4px; font-size: .95rem; }
+.menu-section { margin-top: 18px; }
+.menu-section h2 { font-size: 1.02rem; margin-bottom: 10px; }
+.join-row { display: flex; gap: 8px; margin-top: 8px; }
+.join-row input {
+  flex: 1; min-width: 0; padding: 0 14px; height: 52px; border-radius: 12px; border: none;
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  background: rgba(255,255,255,.92); color: #123;
+}
+.row-label { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.row-label select {
+  height: 44px; border-radius: 10px; border: none; padding: 0 10px; font-size: 1rem;
+  background: rgba(255,255,255,.92); color: #123;
+}
+.type-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.type-dot { width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto; }
+.type-name { flex: 1; font-weight: 600; }
+.type-toggle { display: flex; border-radius: 10px; overflow: hidden; }
+.type-toggle button {
+  border: none; padding: 10px 12px; min-height: 44px; cursor: pointer; font-size: .9rem;
+  background: rgba(255,255,255,.12); color: #fff;
+}
+.type-toggle button.active { background: #ffc63a; color: #221a00; font-weight: 700; }
+#waitBox { margin-top: 12px; text-align: center; background: rgba(255,255,255,.06); border-radius: 14px; padding: 14px; }
+.wait-code { font-size: 2.2rem; font-weight: 900; letter-spacing: 8px; color: #ffc63a; margin: 6px 0; }
+.wait-status { opacity: .9; margin-bottom: 12px; }
+.msg { margin-top: 10px; min-height: 1.2em; font-size: .92rem; }
+.msg.error { color: #ff9a9a; }
+.msg.ok { color: #9be29b; }
+
+/* ---------- Tombol umum ---------- */
+.btn {
+  background: rgba(255,255,255,.12); color: #fff; border: none; border-radius: 12px;
+  min-height: 48px; padding: 0 18px; font-size: 1rem; cursor: pointer; font-weight: 600;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.primary { background: linear-gradient(180deg, #ffd75e, #f5a623); color: #241a00; }
+.btn.danger { background: rgba(229,57,53,.22); color: #ffb3b1; }
+.btn.big { width: 100%; min-height: 54px; font-size: 1.05rem; }
+.btn.roll { flex: 1; min-height: 58px; font-size: 1.15rem; font-weight: 800; }
+
+/* ---------- Panel posisi ---------- */
+#posPanel {
+  flex: 0 0 auto; display: flex; gap: 8px; padding: 8px 12px 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+#posPanel::-webkit-scrollbar { display: none; }
+.pos-chip {
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: rgba(255,255,255,.08); border-radius: 999px; padding: 7px 14px 7px 8px;
+  font-size: .92rem; font-weight: 600;
+}
+.pos-chip .dot { width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto; }
+.pos-chip .pos-num { opacity: .85; font-weight: 500; }
+.pos-chip.turn { outline: 3px solid #ffc63a; outline-offset: -1px; }
+
+/* ---------- Bar kontrol bawah ---------- */
+#bottombar {
+  flex: 0 0 auto; display: flex; align-items: stretch; gap: 10px; padding: 10px 12px;
+}
+.turn-square {
+  /* PERSEGI tegas: tanpa border-radius */
+  width: 64px; min-height: 58px; border-radius: 0; flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #555; color: #fff; padding: 4px 2px; text-align: center;
+  transition: background .25s;
+}
+.turn-square .turn-label { font-size: .58rem; letter-spacing: 1.5px; opacity: .85; font-weight: 700; }
+.turn-square .turn-name { font-size: .95rem; font-weight: 800; line-height: 1.15; }
+.turn-square.small { width: 54px; min-height: 54px; }
+.side-actions { display: flex; flex-direction: column; gap: 6px; }
+.side-actions .btn { min-height: 26px; font-size: .8rem; padding: 0 10px; border-radius: 9px; flex: 1; }
+
+#logBar {
+  flex: 0 0 auto; padding: 0 14px 4px; font-size: .85rem; opacity: .85;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.1em;
+}
+.footer-brand { flex: 0 0 auto; text-align: center; font-size: .68rem; letter-spacing: 3px; opacity: .45; padding-bottom: 6px; }
+
+/* ---------- Mode imersif (di dalam halaman, BUKAN Fullscreen API) ---------- */
+body.immersive #topbar, body.immersive #posPanel, body.immersive #bottombar,
+body.immersive #logBar, body.immersive .footer-brand { display: none; }
+body.immersive #app { max-width: none; padding: 0; }
+body.immersive #stageWrap { position: fixed; inset: 0; z-index: 60; background: #0b2417; }
+#exitFsBtn {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 10px; z-index: 70;
+  background: rgba(10, 30, 18, .82); color: #fff; border: none; border-radius: 999px;
+  min-height: 44px; padding: 0 16px; font-size: .9rem; font-weight: 700; cursor: pointer;
+}
+#fsControls {
+  position: absolute; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 70;
+  display: flex; align-items: flex-end; gap: 10px;
+}
+.dice-fab {
+  width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(180deg, #ffd75e, #f5a623); font-size: 1.9rem;
+  box-shadow: 0 10px 26px rgba(0,0,0,.5);
+}
+.dice-fab:active { transform: scale(.94); }
+.dice-fab:disabled { opacity: .45; }
+
+/* ---------- Error CDN ---------- */
+#cdnError {
+  position: fixed; inset: 0; z-index: 999; background: rgba(5,15,8,.94);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.cdn-card { background: #123524; border-radius: 18px; padding: 26px; max-width: 420px; text-align: center; }
+.cdn-card p { margin: 10px 0 18px; opacity: .9; line-height: 1.5; }
+
+/* ---------- Mobile sempit (±360–430px) ---------- */
+@media (max-width: 640px) {
+  .brand { font-size: 1rem; }
+  .icon-btn.wide { font-size: .85rem; padding: 0 8px; }
+  #topbar { padding: 6px 8px; gap: 6px; }
+  #bottombar { padding: 8px; gap: 8px; }
+  .turn-square { width: 58px; }
+  .btn.roll { font-size: 1.05rem; }
+  .menu-card { padding: 18px 16px; }
+  .menu-card h1 { font-size: 1.3rem; }
+  #posPanel { padding: 6px 8px 0; }
+  .pos-chip { font-size: .85rem; padding: 6px 12px 6px 7px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #topbar { padding: 4px 8px; }
+  #posPanel { display: none; }
+  .btn.roll { min-height: 50px; }
+}

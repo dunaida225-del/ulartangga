@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Ular Tangga 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🐍 Ular Tangga <span class="brand-3d">3D</span></div>
+    <div id="roomInfo" class="room-info hidden">Room: <b id="roomCodeLabel">------</b></div>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" title="Suara">🔊</button>
+      <button id="fsBtn" class="icon-btn wide" title="Layar penuh">⛶ Layar Penuh</button>
+    </div>
+  </header>
+
+  <main id="stageWrap">
+    <div id="stage"></div>
+
+    <!-- Angka dadu besar di tengah layar, tanpa bingkai, hilang 3 detik -->
+    <div id="bigDice" class="hidden"></div>
+
+    <!-- Banner menang -->
+    <div id="winBanner" class="hidden">
+      <div class="win-card">
+        <div class="win-emoji">🏆</div>
+        <div id="winText">Merah menang!</div>
+        <div id="winSub"></div>
+      </div>
+    </div>
+
+    <!-- Kontrol ikon melayang (hanya mode imersif) -->
+    <div id="fsControls" class="hidden">
+      <div id="fsTurn" class="turn-square small"><span class="turn-label">GILIRAN</span><span class="turn-name">—</span></div>
+      <button id="fsRollBtn" class="dice-fab" title="Lempar Dadu">🎲</button>
+    </div>
+    <button id="exitFsBtn" class="hidden">✕ Keluar Layar Penuh</button>
+
+    <!-- Menu utama -->
+    <div id="menu">
+      <div class="menu-card">
+        <h1>🐍 Ular Tangga 3D 🪜</h1>
+        <p class="menu-sub">Papan 100 petak beneran 3D. Naik tangga, hindari ular, mendarat pas di 100 buat menang!</p>
+
+        <section class="menu-section">
+          <h2>🌐 Online — Kode Invite</h2>
+          <button id="createRoomBtn" class="btn primary big">Buat Room Baru</button>
+          <div class="join-row">
+            <input id="joinCodeInput" type="text" maxlength="6" placeholder="KODE ROOM" autocomplete="off">
+            <button id="joinRoomBtn" class="btn">Gabung</button>
+          </div>
+          <div id="waitBox" class="hidden">
+            <div class="wait-label">Kode room kamu — bagikan ke temanmu:</div>
+            <div id="waitCode" class="wait-code">------</div>
+            <div class="wait-status">⏳ Menunggu pemain kedua bergabung…</div>
+            <button id="cancelRoomBtn" class="btn danger">Batalkan Room</button>
+          </div>
+          <div id="onlineMsg" class="msg"></div>
+        </section>
+
+        <section class="menu-section">
+          <h2>🤖 Lawan Komputer</h2>
+          <button id="vsCpuBtn" class="btn big">Main vs Komputer</button>
+        </section>
+
+        <section class="menu-section">
+          <h2>👥 Lokal — Satu Perangkat</h2>
+          <label class="row-label">Jumlah pemain:
+            <select id="localCount">
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <div id="localTypes"></div>
+          <button id="localStartBtn" class="btn big">Mulai Main Lokal</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panel posisi pemain -->
+  <div id="posPanel"></div>
+
+  <!-- Bar kontrol bawah -->
+  <footer id="bottombar">
+    <div id="turnSquare" class="turn-square"><span class="turn-label">GILIRAN</span><span class="turn-name">—</span></div>
+    <button id="rollBtn" class="btn primary roll">🎲 Lempar Dadu</button>
+    <div class="side-actions">
+      <button id="rematchBtn" class="btn hidden">🔁 Main Ulang</button>
+      <button id="resignBtn" class="btn danger hidden">🏳️ Menyerah</button>
+      <button id="leaveBtn" class="btn hidden">🚪 Keluar</button>
+    </div>
+  </footer>
+
+  <div id="logBar"></div>
+  <div class="footer-brand">LANEXA ID</div>
+</div>
+
+<div id="cdnError" class="hidden">
+  <div class="cdn-card">
+    <h2>⚠️ Gagal memuat library 3D</h2>
+    <p>Game ini butuh library Three.js dari CDN (cdnjs.cloudflare.com &amp; unpkg.com). Cek koneksi internet kamu lalu muat ulang halaman ini.</p>
+    <button onclick="location.reload()" class="btn primary">Muat Ulang</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+  if (typeof THREE === 'undefined' || typeof THREE.OrbitControls === 'undefined') {
+    document.getElementById('cdnError').classList.remove('hidden');
+  }
+</script>
+<script src="game.js"></script>
+</body>
+</html>
